@@ -1,0 +1,123 @@
+/* Basic global styles */
+:root{
+  --bg:#0f172a;
+  --panel:#1e293b;
+  --muted:#94a3b8;
+  --accent:#00E0FF;
+  --red:#dc2626;
+  --green:#10b981;
+}
+
+* { box-sizing: border-box; }
+html,body,#root { height:100%; margin:0; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#e5e7eb; }
+
+/* App layout */
+.app { display:flex; min-height:100vh; }
+.sidebar {
+  width:260px; background:#0b1220; border-right:1px solid rgba(255,255,255,0.03);
+  padding:18px; display:flex; flex-direction:column; gap:18px;
+}
+.sidebar .brand { display:flex; gap:10px; align-items:center; font-weight:700; color: #e6f7fb; }
+.sidebar nav { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.sidebar button{
+  background:transparent; color:#cbd5e1; border:0; text-align:left; padding:10px 12px; border-radius:8px; display:flex; gap:10px; align-items:center; cursor:pointer;
+}
+.sidebar button:hover { background:rgba(255,255,255,0.03); color:#fff; }
+.sidebar button.active { background:#085f6b; color:#fff; box-shadow: 0 6px 20px rgba(0,224,255,0.07); }
+
+/* Main area */
+.main { flex:1; display:flex; flex-direction:column; min-height:100vh; position:relative; }
+.topbar { height:64px; display:flex; align-items:center; padding:12px 20px; border-bottom:1px solid rgba(255,255,255,0.03); gap:12px; }
+.topbar .hambtn{ background:transparent; border:0; color:#fff; cursor:pointer; }
+.topbar .title { font-weight:600; flex:1; text-align:center; font-size:18px; color:#fff; }
+.topbar .right { width:40px; display:flex; justify-content:center; align-items:center; }
+
+.content { padding:20px; }
+
+/* Panels and cards */
+.panel { background:var(--panel); border-radius:12px; padding:18px; margin-bottom:16px; box-shadow: 0 6px 20px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.02); }
+.grid-3 { display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:16px; }
+.grid-4 { display:grid; grid-template-columns: repeat(4,1fr); gap:16px; margin-bottom:16px; }
+.grid-2 { display:grid; grid-template-columns: repeat(2,1fr); gap:16px; margin-bottom:16px; }
+.col-2 { }
+.col-1 { }
+
+/* Live Vitals */
+.vitals-row { display:flex; gap:16px; align-items:center; }
+.gauge { width:150px; position:relative; text-align:center; }
+.gauge-svg { width:100%; height:auto; transform: rotate(-90deg); }
+.gauge-bg { fill:none; stroke:#0f172a; stroke:#0f172a33; }
+.gauge-arc { fill:none; stroke-width:8; }
+.gauge-center { position:absolute; left:0; right:0; top:30px; text-align:center; }
+.gauge-value { font-size:22px; font-weight:700; color:#fff; }
+.gauge-unit { font-size:12px; color:#9ca3af; }
+.gauge-label { margin-top:8px; color:#cbd5e1; font-weight:600; }
+
+.alcohol-block { text-align:center; flex:1; padding-top:8px; }
+.alcohol-val { font-size:36px; font-weight:700; color:#fff; }
+.alcohol-unit { color:#9ca3af; }
+.alcohol-label { margin-top:8px; color:#cbd5e1; }
+
+/* Cards */
+.card { padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); border-left:6px solid #0ea5a3; }
+.card-inner { display:flex; gap:12px; align-items:center; }
+.card-left .icon { width:36px; height:36px; color:#00e0ff; }
+.card-right { display:flex; flex-direction:column; }
+.card-value { font-size:20px; font-weight:800; color:#fff; }
+.card-unit { font-size:12px; color:#9ca3af; margin-left:6px; }
+.card-title { font-size:12px; color:#9ca3af; margin-top:6px; }
+.card-sub { font-size:11px; color:#94a3b8; margin-top:4px; }
+
+/* Charts */
+.chart-panel { display:flex; flex-direction:column; height:220px; }
+.bars { display:flex; align-items:flex-end; gap:6px; height:140px; padding:10px 4px; }
+.bar-wrapper { flex:1; display:flex; align-items:flex-end; }
+.bar { 
+  width:100%; 
+  border-radius:6px 6px 0 0; 
+  /* ADD THIS LINE: Ensures even bars with tiny values are visible */
+  min-height: 4px; 
+}
+
+/* Map */
+.map-meta { color:#9ca3af; display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.map-frame { height:320px; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); }
+
+/* Alerts */
+.alerts-panel { display:flex; flex-direction:column; gap:12px; min-height:180px; }
+.alert-card { padding:12px; border-radius:8px; background:rgba(220,38,38,0.12); border-left:4px solid #dc2626; }
+.no-alerts { text-align:center; color:#9ca3af; padding:20px; }
+
+/* History table style */
+.history-table { display:flex; flex-direction:column; gap:6px; }
+.row { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr; align-items:center; padding:8px 6px; border-bottom:1px solid rgba(255,255,255,0.02); }
+.row.header { font-size:12px; color:#94a3b8; font-weight:700; }
+
+/* Alerts list */
+.alert-item { display:flex; justify-content:space-between; padding:12px; align-items:center; border-bottom:1px solid rgba(255,255,255,0.02); }
+.alert-type { font-weight:700; }
+.alert-status.critical { color:var(--red); background:rgba(220,38,38,0.08); padding:4px 6px; border-radius:8px; }
+.alert-status.resolved { color:var(--green); background:rgba(16,185,129,0.08); padding:4px 6px; border-radius:8px; }
+
+/* Settings */
+.setting-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.02); }
+.system-info { margin-top:12px; border-top:1px solid rgba(255,255,255,0.02); padding-top:10px; }
+.info-row { display:flex; justify-content:space-between; padding:6px 0; }
+
+/* Footer status */
+.status-footer { position:fixed; bottom:12px; right:20px; background:rgba(2,6,23,0.8); padding:8px 12px; border-radius:8px; display:flex; gap:12px; align-items:center; border:1px solid rgba(255,255,255,0.03); }
+.status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.status-dot.online { background:var(--green); }
+.status-dot.offline { background:var(--red); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .sidebar { position:fixed; left:-300px; transition: left .25s; z-index:999; }
+  .sidebar.open { left:0; }
+  .app .sidebar.open ~ .main { margin-left:260px; }
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .map-frame { height:220px; }
+}
